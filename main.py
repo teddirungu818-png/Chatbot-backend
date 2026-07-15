@@ -37,7 +37,7 @@ history = [
 @app.get("/")
 def welcome():
     return {"message": "Welcome to the Ollama API!"}
-
+# health check
 @app.get("/health-check")
 def healthCheck():
     print("health check running...")
@@ -70,7 +70,7 @@ def support_chat(message):
 @app.get("/history")     
 def get_history():
     return {"history": history}
-
+# endpoints for testing
 @app.get("/items/{item_id}")
 def read_item(item_id: int, q: str | None = None):
     return {"item_id": item_id, "q": q}
